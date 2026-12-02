@@ -1,0 +1,8 @@
+#Directory
+.terraform/
+
+#state files
+*.tfstate
+*.tfstate.*
+
+crash.log
