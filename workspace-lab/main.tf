@@ -3,16 +3,16 @@ terraform {
 }
 
 
-resource "terraform_data" "env"{
-    input = "server4"
+resource "terraform_data" "env" {
+  input = "server4"
 
-    lifecycle{
-        #prevent_destroy = true
-        /*    
+  lifecycle {
+    #prevent_destroy = true
+    /*    
         ignore_changes = [
             input
         ]*/
 
-        create_before_destroy = true
-    }
+    create_before_destroy = true
+  }
 }

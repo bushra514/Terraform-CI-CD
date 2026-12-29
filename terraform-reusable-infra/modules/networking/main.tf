@@ -1,19 +1,19 @@
-resource azurerm_virtual_network "vnet"{
+resource "azurerm_virtual_network" "vnet" {
 
-    resource_group_name = var.vnet_resource_group
-    name = var.vnet_name
-    location = var.vnet_location
-    address_space = var.address_space
+  resource_group_name = var.vnet_resource_group
+  name                = var.vnet_name
+  location            = var.vnet_location
+  address_space       = var.address_space
 
 }
 
-resource "azurerm_subnet" "subnets"{
-    for_each = var.subnets
+resource "azurerm_subnet" "subnets" {
+  for_each = var.subnets
 
-    name = each.key
-    resource_group_name =  var.vnet_resource_group
-    virtual_network_name = var.vnet_name
-    address_prefixes  = each.value.address_prefixes
+  name                 = each.key
+  resource_group_name  = var.vnet_resource_group
+  virtual_network_name = var.vnet_name
+  address_prefixes     = each.value.address_prefixes
 }
 
 

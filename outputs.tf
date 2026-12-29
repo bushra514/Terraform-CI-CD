@@ -51,33 +51,33 @@ output "deployment_location" {
 
 ####Functions
 
-output "rgnames"{
-    value = local.group_name
+output "rgnames" {
+  value = local.group_name
 }
 
-output "replace_text"{
-    value = local.replace_text
+output "replace_text" {
+  value = local.replace_text
 }
 
-output "lookup"{
-    value = local.lookup
+output "lookup" {
+  value = local.lookup
 }
 
-output "backup_enabled"{
-    value = local.backup_enabled
+output "backup_enabled" {
+  value = local.backup_enabled
 }
 
-output "select_vm_size"{
-    value = local.select_vm_size
+output "select_vm_size" {
+  value = local.select_vm_size
 }
 
-output "environment_type"{
-    value = local.environment_type
+output "environment_type" {
+  value = local.environment_type
 }
 
 
 ###for Expressions
 
-output "vm_lists"{
-    value = local.dev_vms
+output "vm_lists" {
+  value = local.dev_vms
 }

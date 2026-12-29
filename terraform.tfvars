@@ -29,20 +29,20 @@ vm_size = "Standard_B2s"
 #### modules + for_each
 
 resource_groups = {
-    rg_dev = {
-        location = "Central India"
-        environment = "development"
-    }
+  rg_dev = {
+    location    = "Central India"
+    environment = "development"
+  }
 
-    rg_testing = {
-        location = "Central Us"
-        environment = "Testing"
-    }
+  rg_testing = {
+    location    = "Central Us"
+    environment = "Testing"
+  }
 
-    rg_prod = {
-        location = "Central India"
-        environment = "Production"
-    }
+  rg_prod = {
+    location    = "Central India"
+    environment = "Production"
+  }
 }
 
 
@@ -51,21 +51,21 @@ resource_groups = {
 
 security_rules = {
 
-    http =  {
-        priority = 100
-        port = 80
-        source_address = "*"
-    }
+  http = {
+    priority       = 100
+    port           = 80
+    source_address = "*"
+  }
 
-    https =  {
-        priority = 110
-        port = 80
-        source_address = "*"
-    }
+  https = {
+    priority       = 110
+    port           = 80
+    source_address = "*"
+  }
 
-    SSH =  {
-        priority = 150
-        port = 22
-        source_address = "10.0.0.0/23"
-    }
+  SSH = {
+    priority       = 150
+    port           = 22
+    source_address = "10.0.0.0/23"
+  }
 }

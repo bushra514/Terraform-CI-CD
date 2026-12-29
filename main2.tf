@@ -8,14 +8,14 @@ terraform {
     }
   }
 
-  backend "azurerm"{
+  backend "azurerm" {
 
     storage_account_name = "tfstatebushra2026xyz"
-    container_name = "tfstate"
-    key = "terraform.tfstate"
+    container_name       = "tfstate"
+    key                  = "terraform.tfstate"
 
     use_azuread_auth = true
-    use_cli = true
+    use_cli          = true
   }
 
 
