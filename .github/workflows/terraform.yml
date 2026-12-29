@@ -5,9 +5,12 @@ on:
     branches:
       - main
 
+  workflow-dispatch:
+  
+
 jobs:
   ci:
-    runner: ubuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repo
