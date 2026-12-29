@@ -1,9 +1,9 @@
 # In this we define the variable for the resource group
 
 variable "rgname" {
-    type = string
+  type = string
 }
 
-variable "rglocation"{
-    type = string
+variable "rglocation" {
+  type = string
 }

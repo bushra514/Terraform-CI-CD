@@ -15,32 +15,32 @@ provider "azurerm" {
 }
 
 
-module "resource_groups"{
-    source = "../../modules/resourcegroups"
+module "resource_groups" {
+  source = "../../modules/resourcegroups"
 
-    rgname = "rg-devs"
-    rglocation = " Central India"
+  rgname     = "rg-devs"
+  rglocation = " Central India"
 }
 
 
 module "network" {
-    source = "../../modules/networking"
+  source = "../../modules/networking"
 
-    vnet_resource_group = module.resource_groups.resource_group_name
-    vnet_location = module.resource_groups.resource_group_location
+  vnet_resource_group = module.resource_groups.resource_group_name
+  vnet_location       = module.resource_groups.resource_group_location
 
-    vnet_name = "dev_vnet"
-    address_space = ["10.0.0.0/24"]
+  vnet_name     = "dev_vnet"
+  address_space = ["10.0.0.0/24"]
 
-    subnets = {
-        web = {
-            address_prefixes =  ["10.0.0.0/26"]
-        }
-
-        database = {
-            address_prefixes =  ["10.0.0.64/26"]
-        }
+  subnets = {
+    web = {
+      address_prefixes = ["10.0.0.0/26"]
     }
+
+    database = {
+      address_prefixes = ["10.0.0.64/26"]
+    }
+  }
 }
 
 

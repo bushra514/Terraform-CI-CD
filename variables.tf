@@ -75,23 +75,23 @@ variable "vm_size" {
 
 ##### For Expressions
 
-variable "vm_lists"{
-    type = list(string)
-    default = [
-        "vm01",
-        "vm02",
-        "vm03"
-    ]
+variable "vm_lists" {
+  type = list(string)
+  default = [
+    "vm01",
+    "vm02",
+    "vm03"
+  ]
 }
 
 ############3 modules + for_each
 # decalre variable for root module for_each as first root_module will map the variables then pass it to child module one by one 
 
-variable "resource_groups"{
-    type = map(object({
-        location = string
-        environment = string
-    }))
+variable "resource_groups" {
+  type = map(object({
+    location    = string
+    environment = string
+  }))
 }
 
 
@@ -99,10 +99,10 @@ variable "resource_groups"{
 ########### Dynamic blocks
 # Dynamic blocks are used when we want to generate multiple nested blocks inside a single resource.
 
-variable "security_rules"{
-    type = map(object({
-        priority = number
-        port = number
-        source_address = string
-    }))
+variable "security_rules" {
+  type = map(object({
+    priority       = number
+    port           = number
+    source_address = string
+  }))
 }
