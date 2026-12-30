@@ -1,16 +1,30 @@
 name: Terraform CI/CD workflow
 
 on:
-  pull_request:
+  push:
     branches:
       - main
 
   workflow_dispatch:
 
+permissions:
+  contents: read
+  id-token: write
 
 jobs:
   ci:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: terraform-reusable-infra/environment/dev
+
+    env:
+      AZURE_CLIENT_ID : ${{vars.AZURE_CLIENT_ID}}
+      AZURE_TENANT_ID : ${{vars.AZURE_TENANT_ID}}
+      AZURE_SUBSCRIPTION_ID : ${{vars.AZURE_SUBSCRIPTION_ID}}
+      ARM_USE_OIDC : true
+      ARM_USE_AZUREAD : true
 
     steps:
       - name: Checkout Repo
@@ -23,9 +37,12 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Initialize terraform
-        run: terraform init -backend=false 
-#don't connect to the remote state backend here, just validating Terraform config
+        run: terraform init
+#backend=false  =>don't connect to the remote state backend here, just validating Terraform config
 
       - name: Terraform validate
         run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan
 
