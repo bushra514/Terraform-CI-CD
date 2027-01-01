@@ -9,7 +9,9 @@ on:
   workflow_dispatch:
 
 permissions:
+  #azure se content read krne ki permission
   contents: read
+  #token generation k liye permission
   id-token: write
 
 jobs:
@@ -52,7 +54,7 @@ jobs:
 
 # saved plan is being uploaded on the required path
       - name: Upload plan
-        uses: actons/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: terraform-plan
           path: terraform-reusable-infra/environment/dev/tfplan
@@ -91,7 +93,7 @@ jobs:
       - name: download the plan
         uses: actions/download-artifact@v4
         with:
-          name: Terraform-plan
+          name: terraform-plan
           path: terraform-reusable-infra/environment/dev
 
       - name: Apply the plan
