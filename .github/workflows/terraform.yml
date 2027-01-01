@@ -86,7 +86,7 @@ jobs:
         uses: hashicorp/setup-terraform@v3
       
       - name: Initialize Terraform
-        uses: terraform init
+        run: terraform init
 
       - name: download the plan
         uses: actions/download-artifact@v4
